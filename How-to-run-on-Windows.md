@@ -1,8 +1,8 @@
 # How to run on Windows
 
-1. Install [Docker](https://www.docker.com/get-started/) and open it with administrator privileges from Run
+1. Install [Docker](https://www.docker.com/get-started/) and open it
 
-2. Open Windows PowerShell with administrator privileges from Run and run the following commands:
+2. Open Windows PowerShell and run the following commands:
 
     get demo code:
 
