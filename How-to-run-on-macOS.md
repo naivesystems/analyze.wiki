@@ -27,5 +27,6 @@ Run following cmd
 
     ```bash
     docker run --platform linux/amd64 -v $(pwd):/src -v $(pwd)/out:/output ccr.ccs.tencentyun.com/naivesystems/analyze:2022.1.0.0 /src/run_analyzer
+
     ```
  
