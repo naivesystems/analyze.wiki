@@ -1,6 +1,6 @@
 1. Install [Docker](https://www.docker.com/get-started/) and open it
 
-2. Open Windows PowerShell and run the following commands:
+2. Open Mac terminal and run the following commands:
 
     get demo code:
 
