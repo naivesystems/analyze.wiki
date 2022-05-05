@@ -7,7 +7,7 @@
 3. Run NaiveSystems™ Analyze Personal with Podman:
 
     ```bash
-    podman run -v {CONFIG_PATH}:/config:Z \
+    podman run -v CONFIG_PATH:/config:Z \
     -v $PWD/:/src:O \
     -v $PWD/out:/output:Z \
     -w /src/ \
