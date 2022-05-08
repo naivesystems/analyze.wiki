@@ -2,20 +2,20 @@
 
 2. Open Windows PowerShell and run the following commands:
 
-    get demo code:
+    Get demo code:
 
     ```bash
     git clone https://github.com/naivesystems/analyze-demo.git
     cd analyze-demo
     ```
 
-    run NaiveSystems™ Analyze Personal with Docker:
+    Run NaiveSystems™ Analyze with Docker:
 
     ```bash
     docker run -v ${pwd}:/src -v ${pwd}/out:/output ccr.ccs.tencentyun.com/naivesystems/analyze:2022.1.0.0 /src/run_analyzer
     ```
 
-3. If you encountered with such error:
+3. If you see this error:
 
     ```bash
     standard_init_linux.go:228: exec user process caused: no such file or directory
