@@ -21,4 +21,4 @@
    
    `podman run -v $PWD:/src:O -v $PWD/output:/output:Z ccr.ccs.tencentyun.com/naivesystems/analyze:2022.1.0.515001 /src/run_analyzer_cmake`
 
-   The results will also be generated in $PWD/output folder.
+   The results will also be generated in OUTPUT folder you specify or $PWD/output folder.
