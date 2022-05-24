@@ -23,7 +23,8 @@
    docker run -v ${pwd}/.naivesystems:/config `
      -v ${pwd}:/src -v ${pwd}/output:/output `
      ccr.ccs.tencentyun.com/naivesystems/analyze:2022.1.0.515002 `
-     /opt/naivesystems/misra_analyzer --show_results --project_type=keil
+     /opt/naivesystems/misra_analyzer `
+     --show_results --project_type=keil
    ```
 
    Linux:
@@ -32,5 +33,6 @@
    podman run -v $PWD/.naivesystems:/config:Z \
      -v $PWD:/src:O -v $PWD/output:/output:Z -w /src \
      ccr.ccs.tencentyun.com/naivesystems/analyze:2022.1.0.515002 \
-     /opt/naivesystems/misra_analyzer --show_results --project_type=keil
+     /opt/naivesystems/misra_analyzer \
+     --show_results --project_type=keil
    ```
