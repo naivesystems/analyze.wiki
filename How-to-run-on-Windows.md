@@ -13,7 +13,7 @@
     Run NaiveSystems™ Analyze with Docker:
 
     ```bash
-    docker run -v ${pwd}:/src -v ${pwd}/output:/output ccr.ccs.tencentyun.com/naivesystems/analyze:2022.1.0.0 /src/run_analyzer
+    docker run -v ${pwd}:/src -v ${pwd}/.naivesystems:/config -v ${pwd}/output:/output ccr.ccs.tencentyun.com/naivesystems/analyze:2022.1.0.515002 /opt/naivesystems/misra_analyzer -show_results
     ```
 
 3. If you see this error:
