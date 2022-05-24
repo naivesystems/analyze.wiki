@@ -21,7 +21,7 @@
    
    ```bash
    docker run -v ${pwd}/.naivesystems:/config `
-     -v ${pwd}:/src -v ${pwd}:/output `
+     -v ${pwd}:/src -v ${pwd}/output:/output `
      ccr.ccs.tencentyun.com/naivesystems/analyze:2022.1.0.515002 `
      /opt/naivesystems/misra_analyzer --show_results --project_type=keil
    ```
