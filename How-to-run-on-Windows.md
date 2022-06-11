@@ -22,4 +22,4 @@
     standard_init_linux.go:228: exec user process caused: no such file or directory
     ```
 
-    Make sure that the text-line ending format of _run_analyzer_ is LF instead of CRLR (use Visual Studio Code or modify Git configuration settings)
+    Make sure that the text-line ending format of _run_analyzer_ is LF instead of CRLF (use Visual Studio Code or modify Git configuration settings)
