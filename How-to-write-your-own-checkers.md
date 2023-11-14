@@ -76,30 +76,30 @@ After these steps, by running `make build-toy-rules-en` under `//podman_image`, 
 
 You may search for examples in our repository. All runners of different types of checkers are in `//cruleslib/runner/runner.go`.
 
-### Libtooling checker
+- Libtooling checker
 
 https://clang.llvm.org/docs/IntroductionToTheClangAST.html
 https://clang.llvm.org/docs/LibASTMatchers.html
 https://clang.llvm.org/docs/LibTooling.html
 https://clang.llvm.org/docs/LibASTMatchersTutorial.html
 
-### Cppcheck checker
+- Cppcheck checker
 
 https://github.com/danmar/cppcheck
 
-### ClangSema checker
+- ClangSema checker
 
 https://releases.llvm.org/16.0.0/tools/clang/docs/DiagnosticsReference.html
 
-### ClangTidy checker
+- ClangTidy checker
 
 https://clang.llvm.org/extra/clang-tidy/checks/list.html
 
-### CSA checker
+-  CSA checker
 
 https://clang.llvm.org/docs/ClangStaticAnalyzer.html
 
-### Infer checker
+- Infer checker
 
 https://fbinfer.com
 https://fbinfer.com/docs/all-issue-types
