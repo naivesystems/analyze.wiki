@@ -1,5 +1,3 @@
-# How to write your own checkers
-
 注：在此文档中，将使用`//`来表示仓库的根目录。
 
 ## 如何新建一个自定义规则集
