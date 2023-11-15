@@ -21,7 +21,7 @@ func selectRun(rulePrefix string) (runFuncType, error) {
 }
 ```
 
-3. 同时，在`//misra/analyzer/cmd/main.go`的 ruleSet 和 isCPPOnly (in `//misra/analyzer/cmd/main.go`)里添加新建的规则集，他们能让镜像找到这个新增的规则集
+3. 同时，在`//misra/analyzer/cmd/main.go`的 ruleSet 和 isCPPOnly 里添加新建的规则集，他们能让镜像找到这个新增的规则集
 
 4. 如果需要用`go test`测试，需要在`//cruleslib/testlib/testlib.go`的 checkingStandards 里添加新建的规则集
 
