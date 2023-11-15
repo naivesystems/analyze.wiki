@@ -6,7 +6,7 @@
 
 ### 步骤一：新建规则集
 
-1. 在根目录新建一个以规则集命名的文件夹 (比如 `//toy_rules`)， 并在其中添加`.gitignore`（参考`//toy_rules/.gitignore`）
+1. 在根目录新建一个以规则集命名的文件夹 (比如 `//toy_rules`)， 并在其中添加`.gitignore`（参考`//toy_rules/.gitignore`）。
 
 2. 为这个规则集新增 Run 函数(参考`//toy_rules/analyzer/run.go`)并在 `//misra/analyzer/cmd/main.go` 中调用它:
 
@@ -21,17 +21,17 @@ func selectRun(rulePrefix string) (runFuncType, error) {
 }
 ```
 
-3. 同时，在`//misra/analyzer/cmd/main.go`的 ruleSet 和 isCPPOnly 里添加新建的规则集，他们能让镜像找到这个新增的规则集
+3. 同时，在`//misra/analyzer/cmd/main.go`的 ruleSet 和 isCPPOnly 里添加新建的规则集，它们让镜像能找到这个新增的规则集。
 
-4. 如果需要用`go test`测试，需要在`//cruleslib/testlib/testlib.go`的 checkingStandards 里添加新建的规则集
+4. 如果需要用`go test`测试，在`//cruleslib/testlib/testlib.go`的 checkingStandards 里添加新建的规则集，它们让 testlib 能找到这个新增的规则集。
 
 ### 步骤二：添加一个 Libtooling checker
 
-以`//toy_rules/rule_1`为例，可以看到它的文件夹结构是
+以`//toy_rules/rule_1`为例，可以看到它的文件夹结构类似：
 
 ```
 _bad0001/
-  bad1.cpp
+  bad.cpp
   expected.textproto
   Makefile
 _good0001/
@@ -47,13 +47,19 @@ rule_1_test.go
 rule_1.go
 ```
 
-其中，`_bad0001`和`_good0001`是放测试数据的文件夹，_bad0001 是违规测试数据，_good0001 是合规测试
-数据。`expected.textproto`是期望的测试结果，由开发者编写。在测试过程中，如果运行结果和期望测试
-结果一致，则测试通过。注意，即使是合规测试数据，也需要一个空的 expected.textproto。
+其中，`_bad0001`和`_good0001`是放测试用例的文件夹，_bad0001 是违规测试用例，_good0001 是合规测试用例，一些 checker 的中间产物将生成在 output 中。`expected.textproto`是期望的测试结果，指定违规出现的位置与报错信息内容，由开发者编写，格式类似：
 
-`libtooling`文件夹中存放的是该规则的 Libtooling 实现。其中`checker.h`和`checker.cc`中存放的是
-ASTMatcher的代码，`BUILD`存放的是 Bazel 的定义，`main.cc`中包含调用 matcher 的逻辑，参数的解析和
-分析结果写入指定文件的逻辑。除了 ASTMatcher 的实现逻辑以外，其他的部分基本上所有实现都是差不多的。开发时，可以在此文件夹运行`bazel build rule_1`来生成可供调用的 binary。
+```
+results {
+    path: "bad.cc"
+    line_number: 6
+    error_message: "NULL不得用作整型值"
+}
+```
+
+在测试过程中，如果运行结果和期望测试结果完全一致，则测试通过。注意，即使是合规测试数据，也需要一个空的 expected.textproto。
+
+`libtooling`文件夹中存放的是该规则的 Libtooling 实现，如果没有 Libtooling 实现，则无此文件夹。其中`checker.h`和`checker.cc`中存放的是 checker 的具体实现，`BUILD`存放的是 Bazel 的定义，`main.cc`中包含用 Clang 调用 Libtooling checker 的逻辑，参数的解析和 checker 分析结果写入指定文件的逻辑。除了 checker 的具体实现逻辑以外，其他的部分基本上所有实现都是差不多的。开发时，可以在此文件夹运行`bazel build rule_1`来生成可供调用的 binary。
 
 `rule_1.go`中是调用 checker 的逻辑，它将调用 [//cruleslib/runner/runner.go](https://github.com/naivesystems/analyze/blob/master/cruleslib/runner/runner.go) 中不同工具的 runner （如 RunLibtooling、RunCppcheck 等）来指定所要运行检查的 checker。
 
@@ -107,7 +113,7 @@ mkdir /opt/naivesystems/toy_rules
 ln -s /opt/naivesystems/bigmain /opt/naivesystems/toy_rules/rule_1
 ```
 
-3. 新增一个文件 `//podman_image/Containerfile.toyrules`。如果新增的规则集主要检查 C 语言，则从 `misrac` 中创建镜像，如果检查 C++，则从`misracpp`中创建，再将 bigmain_toy_rules 拷入镜像。如果需要中文镜像，这里`base_tag`用 dev 而不是 dev_en。
+3. 新增一个文件 `//podman_image/Containerfile.toyrules`。如果新增的规则集检查 C 语言，则从 `misrac` 中创建镜像，如果检查 C++，则从`misracpp`中创建，再将 bigmain_toy_rules 拷入镜像。如果需要中文镜像，这里`base_tag`用 dev 而不是 dev_en。
 
 ```
 ARG base_tag=dev
@@ -119,7 +125,7 @@ COPY "bigmain_toy_rules" "/opt/naivesystems/bigmain"
 
 4. 最后在`//podman_image/Makefile`中添加`bigmain_toy_rules`和`build-toy-rules-en`目标来生成镜像。
 
-经过这些步骤之后，在`//podman_image`下运行`make build-toy-rules-en`，便可以得到一个包含新规则集的镜像。
+经过这些步骤之后，在`//podman_image`下运行`make build-toy-rules-en`，便可以得到一个包含新规则集的 Podman 镜像。
 
 ## 如何写好一个新的 checker
 
@@ -206,7 +212,7 @@ int i = 10 / (d - d);
 ### Libtooling checker
 
 Libtooling 是 Clang 官方的工具，可以理解为 Clang 的一种插件。使用者通过编写 [AST Matcher](https://clang.llvm.org/docs/LibASTMatchers.html), 匹配到想要
-的 AST node 节点，然后会自动调用预先设定好的回调函数，进行处理。
+的 AST node 节点，然后会自动调用预先设定好的回调（Callback）函数，进行处理。
 
 比如对于 MISRA C++:2008 4.10.1 NULL不得用作整型值，我们所编写的代码如下：
 
