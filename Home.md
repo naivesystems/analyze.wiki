@@ -5,3 +5,4 @@ Welcome to the analyze wiki!
 * [[How to analyze CMake projects]]
 * [[How to analyze Keil MDK projects]]
 * [[How to write your own checkers]]
+* [[如何编写自定义规则检查器]]
