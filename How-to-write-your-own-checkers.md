@@ -254,12 +254,10 @@ class Callback : public MatchFinder::MatchCallback {
 
   void run(const MatchFinder::MatchResult& result) override {
     const Expr* expr = result.Nodes.getNodeAs<Expr>("cast");
-    string error_message = "NULL不得用作整型值";
-    string path =
-        misra::libtooling_utils::GetFilename(expr, result.SourceManager);
-    int line = misra::libtooling_utils::GetLine(expr, result.SourceManager);
-    analyzer::proto::Result* pb_result =
-        AddResultToResultsList(results_list_, path, line, error_message);
+    string error_message = "NULL must not be used as an integer value";
+    string path = GetFilename(expr, result.SourceManager);
+    int line = GetLine(expr, result.SourceManager);
+    AddResultToResultsList(results_list_, path, line, error_message);
   }
 
  private:
