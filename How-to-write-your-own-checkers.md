@@ -27,7 +27,7 @@ The process of creating a custom rule set is as follows:
    }
    ```
 
-3. Add the newly created rule set to `ruleSet` and `isCPPOnly` in `//misra/analyzer/cmd/main.go`. This allows the image to find the new rule set.
+3. Add the newly created rule set and its language (C/C++/both) to `ruleSet` in `//misra/analyzer/cmd/main.go`. This allows the image to find the new rule set.
 
 4. If testing with `go test`, add the new rule set in `checkingStandards` in `//cruleslib/testlib/testlib.go` to allow `testlib` to find the new rule set.
 
@@ -246,17 +246,20 @@ class Callback : public MatchFinder::MatchCallback {
     results_list_ = results_list;
     finder->addMatcher(
         implicitCastExpr(hasSourceExpression(expr(gnuNullExpr())),
-                         hasImplicitDestinationType(isInteger()))
+                         hasImplicitDestinationType(isInteger()),
+                         unless(isExpansionInSystemHeader()))
             .bind("cast"),
         this);
   }
 
   void run(const MatchFinder::MatchResult& result) override {
     const Expr* expr = result.Nodes.getNodeAs<Expr>("cast");
-    string error_message = "NULL must not be used as an integer value";
-    string path = GetFilename(expr, result.SourceManager);
-    int line = GetLine(expr, result.SourceManager);
-    AddResultToResultsList(results_list_, path, line, error_message);
+    string error_message = "NULL不得用作整型值";
+    string path =
+        misra::libtooling_utils::GetFilename(expr, result.SourceManager);
+    int line = misra::libtooling_utils::GetLine(expr, result.SourceManager);
+    analyzer::proto::Result* pb_result =
+        AddResultToResultsList(results_list_, path, line, error_message);
   }
 
  private:
@@ -264,7 +267,7 @@ class Callback : public MatchFinder::MatchCallback {
 };
 ```
 
-This code matches all `implicitCastExpr` from `gnuNullExpr`'s `sourceExpression` to `isInteger`'s `implicitDestinationType`. After a match is found, the callback function `run` is automatically called to report the error.
+This code matches all `implicitCastExpr` from `gnuNullExpr`'s `sourceExpression` to `isInteger`'s `implicitDestinationType`, that are not `isExpansionInSystemHeader`. After a match is found, the callback function `run` is automatically called to report the error.
 
 It is an STU type problem, so it is called using `checker_integration.Libtooling_STU` to specify the type:
 
