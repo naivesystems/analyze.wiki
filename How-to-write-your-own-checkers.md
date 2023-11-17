@@ -38,7 +38,7 @@ Take `//toy_rules/rule_1` as an example, its folder structure is similar to:
 ```
 rule_1
 ├── _bad0001
-│   ├── bad.cpp
+│   ├── bad.cc
 │   ├── expected.textproto
 │   └── Makefile
 ├── _good0001
