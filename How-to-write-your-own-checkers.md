@@ -27,7 +27,7 @@ The process of creating a custom rule set is as follows:
    }
    ```
 
-3. Add the newly created rule set and its language (C/C++/both) to `ruleSet` in `//misra/analyzer/cmd/main.go`. This allows the image to find the new rule set.
+3. Add the newly created rule set and its language (C/C++/both) to `ruleSets` in `//misra/analyzer/cmd/main.go`. This allows the image to find the new rule set.
 
 4. If testing with `go test`, add the new rule set in `checkingStandards` in `//cruleslib/testlib/testlib.go` to allow `testlib` to find the new rule set.
 
