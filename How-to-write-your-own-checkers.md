@@ -43,12 +43,6 @@ rule_1
 │   └── Makefile
 ├── _good0001
 ├── libtooling
-│   ├── BUILD
-│   ├── checker.cc
-│   ├── checker.h
-│   ├── lib.h
-│   ├── main.cc
-│   └── rule_1.cc
 ├── rule_1_test.go
 └── rule_1.go
 ```
@@ -67,29 +61,18 @@ During testing, if the actual result matches the expected result, the test passe
 
 The `libtooling` folder contains the libtooling implementation for the rule. If there is no libtooling implementation, this folder will not exist.
 
-* `checker.h` and `checker.cc` contain the specific implementation of the checker.
-* `BUILD` contains the Bazel definition.
-* `main.cc` includes the logic for calling the libtooling checker, parsing arguments, and writing the checker analysis results to a specified file.
-
-Apart from the specific implementation logic of the checker, other parts are generally similar across all implementations. During development, you can run `bazel build rule_1` in this folder to generate a callable binary.
-
 `rule_1.go` contains the logic for calling the checker binary. It calls different tool runners from [`//cruleslib/runner/runner.go`](https://github.com/naivesystems/analyze/blob/master/cruleslib/runner/runner.go), such as `RunLibtooling`, `RunCppcheck`, etc., to specify the checker to be run.
 
 `rule_1_test.go` contains the logic for `go test` testing, like:
 
 ```Go
 func TestBad0001(t *testing.T) {
-    tc := testcase.New(t, "_bad0001")
-    options, err := testlib.MakeTestOption(tc.Srcdir)
-    if err != nil {
-        t.Fatalf("failed to init testing env: %v", err)
-    }
-    testlib.AddSystemHeader(options)
-    tc.ExpectOK(testlib.ToTestResult(Analyze(tc.Srcdir, options)))
+	tc := testcase.NewWithSystemHeader(t, "_bad0001")
+	tc.ExpectOK(testlib.ToTestResult(Analyze(tc.Srcdir, tc.Options)))
 }
 ```
 
-`ExpectOK` means that the result of the `Analyze` function matches the content in `expected.textproto`, while `ExpectFailure` indicates a mismatch. `AddSystemHeader` is used to add some system library paths.
+`ExpectOK` means that the result of the `Analyze` function matches the content in `expected.textproto`, while `ExpectFailure` indicates a mismatch. `NewWithSystemHeader` is used to add some system library paths when creating a test case.
 
 ### Integrating into the Container Image
 
@@ -277,6 +260,25 @@ Full code reference at [`//misra_cpp_2008/rule_4_10_1`](https://github.com/naive
 
 For more details on how to write a libtooling checker, please refer to the official libtooling [documentation](https://clang.llvm.org/docs/LibTooling.html) and [related tutorials](https://clang.llvm.org/docs/LibASTMatchersTutorial.html).
 
+About the structure of the `libtooling` folder, taking [`//toy_rules/rule_1`](https://github.com/naivesystems/analyze/blob/master/toy_rules/rule_1) as an example:
+
+```
+rule_1
+├── libtooling
+│   ├── BUILD
+│   ├── checker.cc
+│   ├── checker.h
+│   ├── lib.h
+│   ├── main.cc
+│   └── rule_1.cc
+```
+
+* `checker.h` and `checker.cc` contain the specific implementation of the checker.
+* `BUILD` contains the Bazel definition.
+* `main.cc` includes the logic for calling the libtooling checker, parsing arguments, and writing the checker analysis results to a specified file.
+
+Apart from the specific implementation logic of the checker, other parts are generally similar across all implementations. During development, you can run `bazel build rule_1` in this folder to generate a callable binary.
+
 ### cppcheck checker
 
 [cppcheck](https://github.com/danmar/cppcheck) is an open-source tool that has been checked into our codebase: [`//third_party/cppcheck`](https://github.com/naivesystems/analyze/tree/master/third_party/cppcheck). After we compile, a binary named `cppcheck` is generated in this folder.
@@ -301,18 +303,106 @@ Then use the command
 
 ```
 ~/analyze/third_party/cppcheck/cppcheck --abspath --dump --std=c99 --dump-file=main.cpp.c99.dump main.cpp
-~/analyze/third_party/cppcheck/addons/misra.py --check_rules=autosar/rule_A18_0_3 --output_dir output bad1.cpp.c99.dump
+~/analyze/third_party/cppcheck/addons/misra.py --check_rules=misra_c_2012/rule_15_1 --output_dir output bad1.cpp.c99.dump
 ```
 
 To get the analysis results. These commands are generally used for development, but actual calls are wrapped in the runner:
 
 ```Go
-runner.RunCppcheck(srcdir, "autosar/rule_A18_0_3", checker_integration.Cppcheck_STU, opts)
+runner.RunCppcheck(srcdir, "misra_c_2012/rule_15_1", checker_integration.Cppcheck_STU, opts)
 ```
 
 It should be noted that cppcheck cannot generate a dumpfile for files with only directives. When writing test cases, an additional `main` function needs to be added.
 
-Our cppcheck implementation is all in [`//third_party/cppcheck/addons/misra.py`](https://github.com/naivesystems/analyze/blob/master/third_party/cppcheck/addons/misra.py), and you can search for the name of the relevant rule (such as `rule_A18_0_3`) to view the content of the corresponding checker.
+Our cppcheck implementation is all in [`//third_party/cppcheck/addons/misra.py`](https://github.com/naivesystems/analyze/blob/master/third_party/cppcheck/addons/misra.py), and you can search for the name of the relevant rule (such as `rule_15_1`) to view the content of the corresponding checker.
+
+Using [`//toy_rules/rule_2`](https://github.com/naivesystems/analyze/blob/master/toy_rules/rule_2) as an example, some calling logic needs to be added in `//third_party/cppcheck/addons/misra.py`.
+
+If toy_rules is a rule set that has never appeared in misra.py before, you need to:
+
+1. Create a new function `executeToyRuleCheck` to execute the checker.
+
+```Python
+    def executeToyRuleCheck(self, check_function, *args):
+        check_function(*args)
+```
+
+2. Create a new class `ToyRuleResult` to encapsulate the results of the checker.
+
+```Python
+class ToyRuleResult:
+    def __init__(self, path, line_num, err_msg, other_locations = None):
+        self.path = path
+        self.line_number = line_num
+        self.error_message = f'{err_msg}'
+        self.locations = [ErrorLocation(path, line_num)]
+        if other_locations is not None:
+            for loc in other_locations:
+                self.locations.append(ErrorLocation(loc.file, loc.linenr))
+```
+
+3. Create a new function `reportToyRuleError` to add results to the JSON list and output results to stdout/stderr. The specific format of `error_message` can be defined according to your needs; here, only an `error_id` is passed.
+
+```Python
+    def reportToyRuleError(self, location, rule_num, other_locations = None):
+        if self.settings.verify:
+            self.verify_actual.append('%s:%d %d.%d.%d' % (location.file, location.linenr, rule_num))
+        else:
+            error_id = f"Rule-{rule_num}"
+            toyrule_severity = 'Required'
+            this_violation = '{}-{}-{}-{}'.format(location.file, location.linenr, location.column, rule_num)
+            # If this is new violation then record it and show it. If not then
+            # skip it since it has already been displayed.
+            if not this_violation in self.existing_violations:
+                self.existing_violations.add(this_violation)
+                self.current_json_list.append(ToyRuleResult(location.file, location.linenr, error_id, other_locations))
+                cppcheckdata.reportError(location, toyrule_severity, "", "toy", error_id)
+                if toyrule_severity not in self.violations:
+                    self.violations[toyrule_severity] = []
+                self.violations[toyrule_severity].append('toy' + "-" + error_id)
+```
+
+The JSON list of results will be located in `//toy_rules/rule_2/_bad0001/output/tmp/test_run/test_run-*/cppcheck_out.json` and will look something like:
+
+```JSON
+[
+    {
+        "path": "/home/username/analyze/toy_rules/rule_2/_bad0001/bad.c",
+        "line_number": 3,
+        "error_message": "Rule-2",
+        "locations": [
+            {
+                "path": "/home/username/analyze/toy_rules/rule_2/_bad0001/bad.c",
+                "line_number": 3
+            }
+        ]
+    }
+]
+```
+
+If the rule set already exists, add the implementation of a checker for a specific rule in the rule set:
+
+1. Add the implementation function `toy_rule_2` (reference MISRA C:2012 15.1 - The goto statement should not be used).
+
+```Python
+    def toy_rule_2(self, data):
+        for token in data.tokenlist:
+            if token.str == "goto":
+                self.reportToyRuleError(token, 2)
+```
+
+2. Add the function `toy_rule_2` to the `parseDump` list. Pass the required parameters, such as `cfg`, `data.rawTokens`, or `dumpfile`, based on the rule's requirements.
+
+```Python
+            if "toy_rules/rule_2" in rules_list or check_rules == "all":
+                self.executeToyRuleCheck(self.toy_rule_2, cfg)
+```
+
+Afterward, the `runner` can be used to call the corresponding cppcheck implementation for `toy_rules/rule_2` and check its output:
+
+```Go
+runner.RunCppcheck(srcdir, "toy_rules/rule_2", checker_integration.Cppcheck_STU, opts)
+```
 
 ### ClangSema Checker
 
