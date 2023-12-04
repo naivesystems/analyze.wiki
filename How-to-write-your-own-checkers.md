@@ -72,7 +72,7 @@ func TestBad0001(t *testing.T) {
 }
 ```
 
-`ExpectOK` means that the result of the `Analyze` function matches the content in `expected.textproto`, while `ExpectFailure` indicates a mismatch. `NewWithSystemHeader` is used to add some system library paths when creating a test case.
+`ExpectOK` means that the result of the `Analyze` function matches the content in `expected.textproto`, while `ExpectFailure` indicates a mismatch. `NewWithSystemHeader` is used to create a test case and add some system library paths.
 
 ### Integrating into the Container Image
 
