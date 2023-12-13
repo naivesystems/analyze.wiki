@@ -1,4 +1,4 @@
-本文将以语音通信项目 `tywebrtc` （[https://github.com/Justme0/tywebrtc](https://github.com/Justme0/tywebrtc)）为例，说明如何在 Bazel 构建的项目上使用 NaiveSystems Analyze 社区版进行检查。
+本文将以语音通信项目 `tywebrtc`（[https://github.com/Justme0/tywebrtc](https://github.com/Justme0/tywebrtc)）为例，说明如何在 Bazel 构建的项目上使用 NaiveSystems Analyze 社区版进行检查。
 
 ### 修改 Bazel 配置文件
 
@@ -41,15 +41,37 @@ refresh_compile_commands(
 
 ### 下载合适版本的 bazel
 
-根据 [官方指导](https://bazel.build/install) 下载检查项目适用的 Bazel （`tywebrtc` 项目需要 Bazel 5.2.0）
+根据[官方指导](https://bazel.build/install)下载项目构建对应的 Bazel （`tywebrtc` 项目需要 Bazel 5.2.0）
 
 ### 生成 compile_commands.json 并运行检查（`tywebrtc` 项目需要先进行下一步）
 
+创建 `.naivesystems/check_rules` 并指定需要检查的规则。
+
+假设 bazel binary 在 `~/.local/bin/`。
+
+在项目根目录运行：
+```
+mkdir -p output
+
+podman run --rm -v ~/.local/bin/:/root/.local/bin:O \
+-v $PWD:/src:O \
+-v $PWD/.naivesystems:/config:Z \
+-v $PWD/output:/output:Z \
+-w /src/ \
+-it ghcr.io/naivesystems/analyze:master /bin/bash
 ```
 
+进入容器后运行：
+```
+bazel run :refresh_compile_commands
 ```
 
-### 补充缺少的第三方 submodule
+完成后运行开始检查：
+```
+/opt/naivesystems/misra_analyzer -show_results --skip_bear_make --ignore_dir=/src/external/** --ignore_dir=external/**
+```
+
+### 补充缺少的第三方 submodule（`tywebrtc`）
 
 在 `third_party` 目录下运行：
 ```
