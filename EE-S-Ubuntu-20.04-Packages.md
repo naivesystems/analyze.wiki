@@ -43,5 +43,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends /tmp/naivesyste
 ```
 docker build \
 -f Dockerfile \
--t naive.systems/analyze:2023.4.0.0 ~/naivesystems-analyze-installer
+-t naive.systems/analyze:2023.4.0.0 \
+~/naivesystems-analyze-installer
 ```
