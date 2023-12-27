@@ -17,7 +17,7 @@
 ### 本地安装
 
 ```bash
-sudo apt-get install /tmp/naivesystems/*.deb
+sudo apt-get install -y --no-install-recommends /tmp/naivesystems/*.deb
 ```
 
 ### 在容器中安装
