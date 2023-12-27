@@ -35,7 +35,7 @@ COPY libgrpc++1_1.30.2-3build6_amd64.deb                     /tmp/naivesystems/l
 COPY libgrpc10_1.30.2-3build6_amd64.deb                      /tmp/naivesystems/libgrpc10_1.30.2-3build6_amd64.deb
 COPY libprotobuf23_3.12.4-1ubuntu7_amd64.deb                 /tmp/naivesystems/libprotobuf23_3.12.4-1ubuntu7_amd64.deb
 COPY naivesystems-analyze-ee-s-zh-opt_2023.4.0.0-1_amd64.deb /tmp/naivesystems/naivesystems-analyze-ee-s-zh-opt_2023.4.0.0-1_amd64.deb
-RUN apt-get install -y --no-install-recommends /tmp/naivesystems/*.deb
+RUN apt-get update -y && apt-get install -y --no-install-recommends /tmp/naivesystems/*.deb
 ```
 
 ## 使用
