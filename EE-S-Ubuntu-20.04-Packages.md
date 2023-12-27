@@ -35,3 +35,21 @@ COPY libprotobuf23_3.12.4-1ubuntu7_amd64.deb                 /tmp/naivesystems/l
 COPY naivesystems-analyze-ee-s-zh-opt_2023.4.0.0-1_amd64.deb /tmp/naivesystems/naivesystems-analyze-ee-s-zh-opt_2023.4.0.0-1_amd64.deb
 RUN apt-get install -y --no-install-recommends /tmp/naivesystems/*.deb
 ```
+
+## 使用
+
+```
+$ git clone https://github.com/naivesystems/analyze-demo.git
+Cloning into 'analyze-demo'...
+remote: Enumerating objects: 61, done.
+remote: Counting objects: 100% (13/13), done.
+remote: Compressing objects: 100% (8/8), done.
+remote: Total 61 (delta 11), reused 5 (delta 5), pack-reused 48
+Unpacking objects: 100% (61/61), 9.10 KiB | 517.00 KiB/s, done.
+
+$ cd analyze-demo/
+
+~/analyze-demo$ mkdir -p output
+
+~/analyze-demo$ /opt/naivesystems/misra_analyzer -src_dir $PWD -config_dir $PWD/.naivesystems -results_dir $PWD/output -show_results
+```
