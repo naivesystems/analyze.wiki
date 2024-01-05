@@ -60,7 +60,7 @@ runner.RunPMD(tc.Srcdir, srcDir, logDir, testlib.GetPMDBinPath())
     </plugins>
   </build>
 ```
-详细的安装步骤及更多的参数配置请参见：https://errorprone.info/docs/installation。
+详细的安装步骤及更多的参数配置请参见：[https://errorprone.info/docs/installation](https://errorprone.info/docs/installation)。
 
 NaiveSystems Analyze 将上述配置自动插入至`pom.xml`中以完成 Error Prone 的安装与配置，用户只需要：
 
