@@ -6,7 +6,7 @@ NaiveSystems Analyze 社区版将陆续集成多个可对 Java 项目进行静�
 
 PMD 支持的所有 Java 规则在 [Java Rules](https://docs.pmd-code.org/latest/pmd_rules_java.html)，它将规则分为了八大类：Best Practices（bestpractices）、Code Style（codestyle）、Design（design）、Documentation（documentation）、Error Prone（errorprone）、Multithreading（multithreading）、Performance（performance）、Security（security）。
 
-我们可以通过自定义规则集的方式来运行 PMD，示例代码在[`//pmd/assignment_to_non_final_static`](https://github.com/naivesystems/analyze/blob/master/pmd/assignment_to_non_final_static)，也可在 [pmd-demo](https://github.com/naivesystems/pmd-demo) 上试用。
+我们可以通过自定义规则集的方式来运行 PMD，示例代码在[`//pmd/java/assignment_to_non_final_static`](https://github.com/naivesystems/analyze/blob/master/pmd/java/assignment_to_non_final_static)，也可在 [pmd-demo](https://github.com/naivesystems/pmd-demo) 上试用。
 
 1. 在`.naivesystems`文件夹新建`pmd_java_rules`，它将自定义所要检查的 built-in 的规则合集。
 ```
@@ -62,7 +62,7 @@ runner.RunPMD(tc.Srcdir, srcDir, logDir, testlib.GetPMDBinPath())
 ```
 详细的安装步骤及更多的参数配置请参见：[https://errorprone.info/docs/installation](https://errorprone.info/docs/installation)。
 
-NaiveSystems Analyze 将上述配置自动插入至`pom.xml`中以完成 Error Prone 的安装与配置，用户只需要：
+NaiveSystems Analyze 将自动完成 Error Prone 的安装与配置，用户只需要：
 
 1. 在`.naivesystems`文件夹新建`error_prone_rules`，指定需要检查的 bug pattern id。Error Prone 支持的所有规则在 [Bug Patterns](https://errorprone.info/bugpatterns)。
 ```
