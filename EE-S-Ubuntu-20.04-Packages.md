@@ -10,7 +10,7 @@
 * [https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/libgrpc%2B%2B1_1.30.2-3build6_amd64.deb](https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/libgrpc%2B%2B1_1.30.2-3build6_amd64.deb)
 * [https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/libgrpc10_1.30.2-3build6_amd64.deb](https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/libgrpc10_1.30.2-3build6_amd64.deb)
 * [https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/libprotobuf23_3.12.4-1ubuntu7_amd64.deb](https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/libprotobuf23_3.12.4-1ubuntu7_amd64.deb)
-* [https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/naivesystems-analyze-ee-s-zh-opt_2023.4.0.0-1_amd64.deb](https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/naivesystems-analyze-ee-s-zh-opt_2023.4.0.0-1_amd64.deb)
+* [https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/naivesystems-analyze-ee-m-zh-opt_2024.1.0.0-1_amd64.deb](https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/naivesystems-analyze-ee-m-zh-opt_2024.1.0.0-1_amd64.deb)
 
 ## 安装
 
