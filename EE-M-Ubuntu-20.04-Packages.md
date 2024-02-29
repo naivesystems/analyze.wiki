@@ -55,3 +55,19 @@ $ cd analyze-demo/
 
 ~/analyze-demo$ /opt/naivesystems/misra_analyzer -src_dir $PWD -config_dir $PWD/.naivesystems -results_dir $PWD/output -show_results
 ```
+
+## TODO: 在桌面版中运行（可选）
+
+### 下载 .deb 文件：
+
+[https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/naivesystems-analyze-desktop_2024.2.0.0-1_amd64.deb](https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/naivesystems-analyze-desktop_2024.2.0.0-1_amd64.deb)
+
+### 本地安装：
+
+```bash
+sudo apt-get install -y ./naivesystems-analyze-desktop_2024.2.0.0-1_amd64.deb
+```
+
+安装完成后会在桌面生成快捷方式，右键图标选择 allow launching：
+
+![clipboard-202402281327-gwrhi](https://github.com/naivesystems/analyze/assets/22113324/dab69bad-53bd-44f2-b88f-783207c99864)
