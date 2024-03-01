@@ -1,6 +1,8 @@
 注意：本页面涉及的资料仅供试用。了解或购买企业版请填写 https://jinshuju.net/f/GyZyxJ
 
-## 下载安装包
+## 命令行运行 Analyze
+
+### 下载安装包
 
 下载以下 `.deb` 文件：
 
@@ -12,17 +14,17 @@
 * [https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/libprotobuf23_3.12.4-1ubuntu7_amd64.deb](https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/libprotobuf23_3.12.4-1ubuntu7_amd64.deb)
 * [https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/naivesystems-analyze-ee-m-zh-opt_2024.1.0.0-1_amd64.deb](https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/naivesystems-analyze-ubuntu20.04/naivesystems-analyze-ee-m-zh-opt_2024.1.0.0-1_amd64.deb)
 
-## 安装
+### 安装
 
 假设安装包下载到 `/tmp/naivesystems` 文件夹
 
-### 本地安装
+#### 本地安装
 
 ```bash
 sudo apt-get install -y --no-install-recommends /tmp/naivesystems/*.deb
 ```
 
-### 在容器中安装
+#### 在容器中安装
 
 ```Dockerfile
 FROM ubuntu:20.04
@@ -38,7 +40,7 @@ COPY naivesystems-analyze-ee-s-zh-opt_2023.4.0.0-1_amd64.deb /tmp/naivesystems/n
 RUN apt-get update -y && apt-get install -y --no-install-recommends /tmp/naivesystems/*.deb
 ```
 
-## 使用
+### 使用
 
 ```
 $ git clone https://github.com/naivesystems/analyze-demo.git
@@ -78,7 +80,7 @@ sudo apt-get install -y ./naivesystems-analyze-desktop_2024.2.0.0-1_amd64.deb
 
 ![image](https://github.com/naivesystems/analyze/assets/22113324/bc63bf24-e1e8-4505-aeb9-3d04b20e67ba)
 
-### 在桌面版中运行检查
+### 在桌面版中运行 Analyze
 
 打开插件面板，点击运行图标：
 
