@@ -56,7 +56,7 @@ $ cd analyze-demo/
 ~/analyze-demo$ /opt/naivesystems/misra_analyzer -src_dir $PWD -config_dir $PWD/.naivesystems -results_dir $PWD/output -show_results
 ```
 
-## TODO: 在桌面版中运行（可选）
+## 在桌面版中运行（可选）
 
 ### 下载 .deb 文件：
 
@@ -71,3 +71,19 @@ sudo apt-get install -y ./naivesystems-analyze-desktop_2024.2.0.0-1_amd64.deb
 安装完成后会在桌面生成快捷方式，右键图标选择 allow launching：
 
 ![clipboard-202402281327-gwrhi](https://github.com/naivesystems/analyze/assets/22113324/dab69bad-53bd-44f2-b88f-783207c99864)
+
+### 打开项目
+
+启动快捷方式，并打开需要检查的项目所在文件夹（即上文 `--src_dir` 参数的值）：
+
+![image](https://github.com/naivesystems/analyze/assets/22113324/bc63bf24-e1e8-4505-aeb9-3d04b20e67ba)
+
+### 在桌面版中运行检查
+
+打开插件面板，点击运行图标：
+
+![image](https://github.com/naivesystems/analyze/assets/22113324/053962f5-8c60-4247-a8c6-bc11256407c3)
+
+检查完成后，可在插件面板中查看结果，点击问题可以跳转到相应代码位置：
+
+![image](https://github.com/naivesystems/analyze/assets/22113324/65bd8a69-b83a-4ddf-bd8a-4622c8909ccd)
