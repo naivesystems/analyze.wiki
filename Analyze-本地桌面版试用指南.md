@@ -12,7 +12,7 @@ Analyze 本地桌面版运行需要安装 Podman，可参考 [在 Windows 系统
 下载 
 [https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/NaiveSystemsAnalyzeDesktop-win32-x64.zip](https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/NaiveSystemsAnalyzeDesktop-win32-x64.zip) 并解压
 
-打开 `Code.exe` 即可（第一次打开如果语言未切换到简体中文，可关闭后再次打开，即可完成切换）。
+打开 `Code.exe` 即可（第一次打开如果语言未切换到简体中文，可关闭后再次打开，即可完成切换）
 
 ### 配置镜像
 
