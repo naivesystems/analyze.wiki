@@ -4,7 +4,7 @@
 
 ### 依赖
 
-Analyze 本地桌面版运行需要安装 Podman，并确保 `podman machine start` 已执行，可参考 [https://github.com/containers/podman/blob/main/docs/tutorials/podman-for-windows.md](https://github.com/containers/podman/blob/main/docs/tutorials/podman-for-windows.md)
+Analyze 本地桌面版运行需要安装 Podman，并确保已运行 `podman machine start`，可参考 [https://github.com/containers/podman/blob/main/docs/tutorials/podman-for-windows.md](https://github.com/containers/podman/blob/main/docs/tutorials/podman-for-windows.md)
 
 ### 下载桌面版
 
