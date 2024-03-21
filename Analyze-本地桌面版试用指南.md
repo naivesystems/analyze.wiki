@@ -4,8 +4,7 @@
 
 ### 依赖
 
-Analyze 本地桌面版运行需要安装 Podman，可参考 [在 Windows 系统中使用 Podman 代替 Docker](https://docs.naivesystems.com/analyze/replace-docker-with-podman)
-
+Analyze 本地桌面版运行需要安装 Podman，可参考 [https://github.com/containers/podman/blob/main/docs/tutorials/podman-for-windows.md](https://github.com/containers/podman/blob/main/docs/tutorials/podman-for-windows.md)
 
 ### 下载桌面版
 
@@ -13,11 +12,6 @@ Analyze 本地桌面版运行需要安装 Podman，可参考 [在 Windows 系统
 [https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/NaiveSystemsAnalyzeDesktop-win32-x64.zip](https://enterprise-trial.obs.cn-east-3.myhuaweicloud.com/NaiveSystemsAnalyzeDesktop-win32-x64.zip) 并解压
 
 打开 `Code.exe` 即可（第一次打开如果语言未切换到简体中文，可关闭后再次打开，即可完成切换）
-
-### 配置镜像
-
-默认使用 `ghcr.io/naivesystems/analyze:latest`，如果下载镜像有困难，可打开设置页面，搜索 `naivesystems`，将 `Image Name` 修改为 `ccr.ccs.tencentyun.com/naivesystems/analyze:2024.1.0.0`：
-![image](https://github.com/naivesystems/analyze/assets/22113324/a26a2a89-a8ef-4d23-be4b-632905b99ced)
 
 ### 运行检查
 
