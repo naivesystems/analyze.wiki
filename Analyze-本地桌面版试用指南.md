@@ -4,7 +4,7 @@
 
 ### 依赖
 
-Analyze 本地桌面版运行需要安装 Podman，并确保已运行 `podman machine start`，可参考 [https://github.com/containers/podman/blob/main/docs/tutorials/podman-for-windows.md](https://github.com/containers/podman/blob/main/docs/tutorials/podman-for-windows.md)
+Analyze 本地桌面版运行需要安装 Podman，并确保已运行 `podman machine start`，可参考 [如何用 Podman 替代 Docker（Windows）](https://github.com/naivesystems/analyze/wiki/%E5%A6%82%E4%BD%95%E7%94%A8-Podman-%E6%9B%BF%E4%BB%A3-Docker%EF%BC%88Windows%EF%BC%89)
 
 ### 下载桌面版
 
